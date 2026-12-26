@@ -7,7 +7,10 @@ services:
     envVars:
       - key: PORT
         value: 10000
-    disk:
-      name: robinhost-data
-      mountPath: /app/data
-      sizeGB: 1
+    # Free plan has no persistent disk. Server data (servers.json, worlds, jars)
+    # is lost when the service restarts or redeploys.
+    # On a paid plan, add a disk:
+    # disk:
+    #   name: robinhost-data
+    #   mountPath: /app/backend/data
+    #   sizeGB: 1
