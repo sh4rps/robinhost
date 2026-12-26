@@ -32,21 +32,14 @@ npm run dev
 
 Production: build frontend (`npm run build` in `frontend`), then backend serves `frontend/dist` on port 3000.
 
-## Deploy (public)
+## Deploy (public, one click)
 
-The repo has a `Dockerfile` (Node + Java 21) and `render.yaml`.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/sh4rps/robinhost)
 
-1. Push this folder to GitHub.
-2. On Render: New → Blueprint → pick this repo → Apply. It builds the Docker image and gives a public `https://...onrender.com` URL.
-3. Free plan sleeps after idle time and has 512 MB RAM. For real Minecraft servers, use a VPS with Java 21 (e.g. a cheap India VPS) and run `docker build -t robinhost . && docker run -p 3000:3000 -p 25565-26565:25565-26565 robinhost`.
-
-## Deploy (public)
-
-The repo has a `Dockerfile` (Node + Java 21) and `render.yaml`.
-
-1. Push this folder to GitHub.
-2. On Render: New → Blueprint → pick this repo → Apply. It builds the Docker image and gives a public `https://...onrender.com` URL.
-3. Free plan sleeps after idle time and has 512 MB RAM. For real Minecraft servers, use a VPS with Java 21 (e.g. a cheap India VPS) and run `docker build -t robinhost . && docker run -p 3000:3000 -p 25565-26565:25565-26565 robinhost`.
+1. Click the button above (or Render → New → Blueprint → pick `sh4rps/robinhost`).
+2. Sign in with GitHub, then **Apply**. Render builds the Docker image (Node + Java 21) and gives a public `https://...onrender.com` URL.
+3. Free plan sleeps after idle and has no persistent disk (server data resets on redeploy). For real Minecraft servers, use a paid plan with a disk, or run the Docker image on an India VPS:
+   `docker build -t robinhost . && docker run -p 3000:3000 -p 25565-26565:25565-26565 robinhost`
 
 ## Notes
 
